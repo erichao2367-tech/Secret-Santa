@@ -7,14 +7,14 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Noto Sans TC"', 'sans-serif'],
-            serif: ['"Noto Sans TC"', 'sans-serif'],
+            sans: ['"Noto Serif TC"', '"Songti TC"', 'PMingLiU', 'serif'],
+            serif: ['"Noto Serif TC"', '"Songti TC"', 'PMingLiU', 'serif'],
           },
           colors: {
             peacock: {
@@ -137,36 +137,28 @@
     .animate-verdict {
       animation: popCelebration 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    @keyframes slotPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.04); }
-    }
-    .animate-slot {
-      animation: slotPulse 0.18s ease-in-out infinite;
-    }
     /* ===== 投影舞台（1920×1080 設計，自動縮放填滿螢幕） ===== */
     #projection-root { position: fixed; inset: 0; z-index: 40; background: #071f20; overflow: hidden; display: none; }
     #projection-root.on { display: block; }
-    #pj-stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center; box-sizing: border-box; padding: 64px 96px 0; display: flex; flex-direction: column; gap: 40px; color: #fdf6ee; font-family: 'Noto Sans TC', sans-serif; }
+    #pj-stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center; box-sizing: border-box; padding: 64px 96px 0; display: flex; flex-direction: column; gap: 40px; color: #fdf6ee; font-family: 'Noto Serif TC', 'Songti TC', serif; }
     .pj-top { display: flex; justify-content: space-between; align-items: center; }
-    .pj-event { font-family: 'Noto Sans TC', sans-serif; font-size: 32px; font-weight: 900; color: #f0ce7d; letter-spacing: 0.06em; }
+    .pj-event { font-family: 'Noto Serif TC', 'Songti TC', serif; font-size: 32px; font-weight: 900; color: #f0ce7d; letter-spacing: 0.06em; }
     .pj-progress { padding: 8px 28px; border-radius: 999px; border: 2px solid rgba(226,176,74,0.55); font-size: 30px; font-weight: 900; }
     .pj-panel { flex: 1; display: none; flex-direction: column; gap: 40px; }
     .pj-panel.on { display: flex; }
     .pj-center { align-items: center; justify-content: center; text-align: center; padding-bottom: 140px; }
-    .pj-hero { font-family: 'Noto Sans TC', sans-serif; font-size: 120px; font-weight: 900; line-height: 1.15; }
+    .pj-hero { font-family: 'Noto Serif TC', 'Songti TC', serif; font-size: 120px; font-weight: 900; line-height: 1.15; }
     .pj-sub { font-size: 42px; font-weight: 700; color: #ebdcc8; }
-    .pj-slot { display: inline-block; min-width: 760px; padding: 32px 80px; border-radius: 36px; border: 4px solid #e2b04a; background: #0c2b2c; font-family: 'Noto Sans TC', sans-serif; font-size: 150px; font-weight: 900; line-height: 1.1; }
     .pj-pair { display: flex; align-items: center; justify-content: center; gap: 64px; }
     .pj-person { display: flex; align-items: center; gap: 28px; }
     .pj-avatar { width: 132px; height: 132px; border-radius: 999px; background: #0f4243; border: 3px solid rgba(226,176,74,0.6); font-size: 76px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .pj-avatar.xl { width: 220px; height: 220px; font-size: 130px; }
     .pj-role { display: block; font-size: 30px; font-weight: 700; letter-spacing: 0.2em; color: #ebdcc8; text-align: left; }
-    .pj-name { display: block; font-family: 'Noto Sans TC', sans-serif; font-size: 104px; font-weight: 900; line-height: 1.05; text-align: left; }
+    .pj-name { display: block; font-family: 'Noto Serif TC', 'Songti TC', serif; font-size: 104px; font-weight: 900; line-height: 1.05; text-align: left; }
     .pj-name.gold { color: #f0ce7d; }
     .pj-name.xl { font-size: 190px; }
     .pj-result { display: flex; align-items: baseline; justify-content: center; gap: 24px; min-height: 76px; }
-    .pj-result-big { font-family: 'Noto Sans TC', sans-serif; font-size: 62px; font-weight: 900; }
+    .pj-result-big { font-family: 'Noto Serif TC', 'Songti TC', serif; font-size: 62px; font-weight: 900; }
     .pj-result-text { font-size: 38px; font-weight: 700; color: #ebdcc8; }
     .pj-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
     .pj-card { border-radius: 24px; overflow: hidden; background: #0c2b2c; border: 2px solid rgba(226,176,74,0.4); display: flex; flex-direction: column; transition: opacity .4s ease, transform .4s ease; }
@@ -175,10 +167,10 @@
     .pj-card.sent { border: 5px dashed #f4a259; }
     .pj-img { height: 280px; background: #0f3a3b; position: relative; display: flex; align-items: center; justify-content: center; font-size: 96px; overflow: hidden; }
     .pj-img img { width: 100%; height: 100%; object-fit: cover; }
-    .pj-letter { position: absolute; top: 18px; left: 18px; width: 70px; height: 70px; border-radius: 18px; background: #0c2b2c; color: #fdf6ee; font-family: 'Noto Sans TC', sans-serif; font-size: 42px; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.35); }
+    .pj-letter { position: absolute; top: 18px; left: 18px; width: 70px; height: 70px; border-radius: 18px; background: #0c2b2c; color: #fdf6ee; font-family: 'Noto Serif TC', 'Songti TC', serif; font-size: 42px; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.35); }
     .pj-card.wish .pj-letter { background: #e2b04a; color: #071f20; }
     .pj-body { padding: 22px 28px 28px; display: flex; flex-direction: column; gap: 14px; }
-    .pj-title { font-family: 'Noto Sans TC', sans-serif; font-size: 36px; font-weight: 900; line-height: 1.28; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 92px; }
+    .pj-title { font-family: 'Noto Serif TC', 'Songti TC', serif; font-size: 36px; font-weight: 900; line-height: 1.28; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 92px; }
     .pj-provider { align-self: flex-start; font-size: 28px; font-weight: 700; color: #ebdcc8; }
     .pj-provider.true { color: #071f20; background: #e2b04a; padding: 4px 18px; border-radius: 999px; font-weight: 900; }
     .pj-tags { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -188,7 +180,7 @@
     .pj-overview { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
     .pj-ov { border-radius: 22px; background: #0c2b2c; border: 2px solid rgba(226,176,74,0.4); padding: 24px; display: flex; flex-direction: column; gap: 12px; }
     .pj-ov.ok { border-color: #e2b04a; }
-    .pj-ov-pair { font-family: 'Noto Sans TC', sans-serif; font-size: 34px; font-weight: 900; line-height: 1.3; }
+    .pj-ov-pair { font-family: 'Noto Serif TC', 'Songti TC', serif; font-size: 34px; font-weight: 900; line-height: 1.3; }
     .pj-ov-pair .to { color: #f0ce7d; }
     .pj-ov-gift { font-size: 24px; color: #ebdcc8; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
     .pj-ov-badge { align-self: flex-start; font-size: 24px; font-weight: 900; padding: 2px 14px; border-radius: 999px; }
@@ -196,24 +188,19 @@
     .pj-ov-badge.miss { border: 2px solid #f4a259; color: #f4a259; }
     .pj-overlay { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 36px; background: #061b1c; text-align: center; z-index: 5; }
     .pj-overlay.on { display: flex; }
-    .pj-count { font-family: 'Noto Sans TC', sans-serif; font-size: 440px; font-weight: 900; color: #f0ce7d; line-height: 1; animation: pjCount .85s ease-out both; }
-    .pj-ov-label { font-size: 48px; font-weight: 700; color: #ebdcc8; }
-    .pj-angel-avatar { font-size: 220px; line-height: 1; animation: pjPop .6s cubic-bezier(0.22,1,0.36,1) both; }
-    .pj-angel-name { font-family: 'Noto Sans TC', sans-serif; font-size: 220px; font-weight: 900; color: #f0ce7d; line-height: 1.05; animation: pjPop .6s cubic-bezier(0.22,1,0.36,1) .1s both; }
     .pj-verdict-card { display: flex; flex-direction: column; align-items: center; gap: 36px; }
-    .pj-v-big { font-family: 'Noto Sans TC', sans-serif; font-size: 200px; font-weight: 900; line-height: 1.05; animation: pjPop .6s cubic-bezier(0.22,1,0.36,1) both; }
+    .pj-v-big { font-family: 'Noto Serif TC', 'Songti TC', serif; font-size: 200px; font-weight: 900; line-height: 1.05; animation: pjPop .6s cubic-bezier(0.22,1,0.36,1) both; }
     .pj-v-big.gold { color: #f0ce7d; }
     .pj-v-big.orange { color: #f4a259; }
     .pj-v-text { font-size: 50px; font-weight: 700; color: #fdf6ee; line-height: 1.5; }
     .pj-v-text b { color: #f0ce7d; }
     #pj-sound-btn { position: fixed; right: 18px; bottom: 18px; z-index: 41; padding: 12px 20px; border-radius: 14px; border: 1.5px solid rgba(226,176,74,0.6); background: #0c2b2c; color: #fdf6ee; font-weight: 800; font-size: 15px; cursor: pointer; font-family: inherit; }
-    #pj-sound-btn.enabled { opacity: 0.35; }
-    @keyframes pjCount { 0% { transform: scale(1.7); opacity: 0; } 35% { opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+    #pj-sound-btn.enabled { opacity: 0; pointer-events: none; transition: opacity 1.2s ease 1.5s; }
     @keyframes pjPop { 0% { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
     @keyframes pjShake { 0%,100% { transform: translateX(0); } 15% { transform: translateX(-30px) rotate(-1.5deg); } 30% { transform: translateX(26px) rotate(1.5deg); } 45% { transform: translateX(-18px); } 60% { transform: translateX(14px); } 75% { transform: translateX(-8px); } }
     .pj-shake { animation: pjShake .75s ease; }
     @media (prefers-reduced-motion: reduce) {
-      .pj-count, .pj-angel-avatar, .pj-angel-name, .pj-v-big, .pj-shake, .animate-verdict, .animate-alert-pop { animation: none !important; }
+      .pj-v-big, .pj-shake, .animate-verdict, .animate-alert-pop { animation: none !important; }
       .snowflake { display: none; }
     }
 
@@ -269,11 +256,6 @@
       background: #0c2b2c; color: #fdf6ee; border: 3px solid rgba(226,176,74,0.7); box-shadow: 0 6px 16px rgba(0,0,0,0.35); }
     .pj-who.true { background: #e2b04a; color: #071f20; border-color: #fff3c4; }
     .pj-card.dim .pj-who { opacity: 0.6; background: #142a2b; color: #9aa5a6; border-color: rgba(154,165,166,0.45); box-shadow: none; }
-    .pj-angel-slot { display: flex; align-items: center; justify-content: center; gap: 44px; min-width: 1100px; padding: 34px 90px; border: 5px solid rgba(226,176,74,0.7); border-radius: 44px; background: #0c2b2c; }
-    .pj-angel-slot .av { font-size: 150px; line-height: 1; }
-    .pj-angel-slot .nm { font-family: 'Noto Sans TC', sans-serif; font-size: 190px; font-weight: 900; line-height: 1.05; color: #fdf6ee; }
-    .pj-angel-slot.locked { border-color: #e2b04a; box-shadow: 0 0 60px rgba(240,206,125,0.55); animation: pjPop .6s cubic-bezier(0.22,1,0.36,1) both; }
-    .pj-angel-slot.locked .nm { color: #f0ce7d; }
     .pj-overlay.lose .pj-v-text { color: #a3bfa8; }
     .pj-overlay.lose .pj-v-text b { color: #d4a09b; }
 
@@ -296,40 +278,8 @@
     .pj-panel.on { animation: pjPanelIn .55s var(--ease) both; }
     @keyframes pjPanelIn { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: none; } }
 
-    /* 抽名字：翻牌效果（像機場翻牌鐘） */
-    .pj-slot, .pj-angel-slot { position: relative; perspective: 900px; }
-    .pj-slot::after, .pj-angel-slot::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; background: rgba(7,31,32,.85); pointer-events: none; }
-    .pj-flip { display: inline-block; transform-origin: 50% 50%; animation: pjFlip .16s ease-out both; }
-    @keyframes pjFlip { from { transform: rotateX(-88deg); opacity: .25; } to { transform: rotateX(0); opacity: 1; } }
 
-    /* 小主人名字：片尾字幕式出場（模糊、字距收攏） */
-    .pj-panel.on #pj-master-name { animation: pjCredit 1.1s var(--ease) both; }
-    @keyframes pjCredit { from { opacity: 0; letter-spacing: .45em; filter: blur(8px); } to { opacity: 1; letter-spacing: 0; filter: none; } }
 
-    /* 揭曉小天使前：老電影開場倒數 */
-    .pj-leader { position: relative; width: 1040px; height: 640px; border-radius: 26px; overflow: hidden;
-      background: radial-gradient(ellipse at 50% 45%, #f6e3ce 0%, #d9bf98 62%, #8a6c43 100%);
-      box-shadow: 0 0 0 10px #0c2b2c, 0 0 0 13px rgba(226,176,74,.6), 0 30px 90px rgba(0,0,0,.6); animation: pjFlicker .9s steps(1) infinite; }
-    .pj-leader .sweep { position: absolute; inset: -40%; background: conic-gradient(from 0deg, rgba(60,40,20,.38) 0deg, rgba(60,40,20,.38) var(--a, 0deg), transparent var(--a, 0deg)); }
-    .pj-leader .sweep.go { animation: pjSweep .8s linear both; }
-    @property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-    @keyframes pjSweep { from { --a: 0deg; } to { --a: 360deg; } }
-    .pj-leader .ring { position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 5px solid rgba(40,28,14,.7); transform: translate(-50%, -50%); }
-    .pj-leader .ring.r1 { width: 470px; height: 470px; }
-    .pj-leader .ring.r2 { width: 390px; height: 390px; border-width: 3px; }
-    .pj-leader .cross-h, .pj-leader .cross-v { position: absolute; background: rgba(40,28,14,.55); }
-    .pj-leader .cross-h { left: 0; right: 0; top: 50%; height: 3px; }
-    .pj-leader .cross-v { top: 0; bottom: 0; left: 50%; width: 3px; }
-    .pj-leader .num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 300px; font-weight: 900; color: #2a1d0e; line-height: 1; }
-    .pj-leader .num.go { animation: pjNumIn .8s ease-out both; }
-    @keyframes pjNumIn { 0% { transform: scale(1.25); opacity: 0; } 18% { opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
-    .pj-leader .grain { position: absolute; inset: -20%; opacity: .32; mix-blend-mode: multiply; animation: pjGrain .5s steps(4) infinite;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .13 0 0 0 0 .06 0 0 0 1.4 -.35'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); }
-    @keyframes pjGrain { 0% { transform: translate(0,0); } 25% { transform: translate(-6%,4%); } 50% { transform: translate(5%,-6%); } 75% { transform: translate(-3%,7%); } }
-    .pj-leader .scratch { position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(40,28,14,.55); opacity: 0; animation: pjScratch 1.3s linear infinite; }
-    @keyframes pjScratch { 0%, 84%, 100% { opacity: 0; } 86% { opacity: .9; } 90% { opacity: .5; transform: translateX(6px); } 92% { opacity: 0; } }
-    .pj-leader .vignette { position: absolute; inset: 0; box-shadow: inset 0 0 140px 30px rgba(40,24,8,.55); }
-    @keyframes pjFlicker { 0%, 100% { filter: brightness(1); } 12% { filter: brightness(.9); } 13% { filter: brightness(1.04); } 47% { filter: brightness(.94); } 48% { filter: brightness(1); } }
 
     /* 成功送禮：蓋章＋火花 */
     .pj-verdict-card { position: relative; }
@@ -343,14 +293,6 @@
       animation: pjSpark .9s var(--ease) both; text-shadow: 0 0 12px rgba(255,220,130,.9); }
     @keyframes pjSpark { 0% { transform: translate(0,0) scale(.3); opacity: 1; } 100% { transform: translate(var(--x), var(--y)) scale(1.1); opacity: 0; } }
 
-    /* 四份禮物：像發牌一樣依序翻開 */
-    .pj-cards.deal .pj-card { animation: pjDeal .6s var(--ease) both; }
-    .pj-cards.deal .pj-card:nth-child(2) { animation-delay: .12s; }
-    .pj-cards.deal .pj-card:nth-child(3) { animation-delay: .24s; }
-    .pj-cards.deal .pj-card:nth-child(4) { animation-delay: .36s; }
-    @keyframes pjDeal { from { opacity: 0; transform: translateY(60px) rotateX(35deg) scale(.92); } to { opacity: 1; } }
-    .pj-cards.deal .pj-card.wish { animation-name: pjDealWish; }
-    @keyframes pjDealWish { from { opacity: 0; transform: translateY(60px) scale(.92); } to { opacity: 1; transform: translateY(-14px); } }
     .pj-card.wish::after { content: ''; position: absolute; inset: -5px; border-radius: 24px; pointer-events: none; animation: pjGlow 2.2s ease-in-out infinite; }
     @keyframes pjGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(240,206,125,0); } 50% { box-shadow: 0 0 40px 6px rgba(240,206,125,.55); } }
 
@@ -394,8 +336,8 @@
 
     @media (prefers-reduced-motion: reduce) {
       .xmas-bg .bg-star, .xmas-bg .tree-light, .header-lights { animation: none !important; }
-      .pj-bulb, .pj-panel.on, .pj-flip, .pj-panel.on #pj-master-name, .pj-leader, .pj-leader *, .pj-stamp, .pj-spark,
-      .pj-cards.deal .pj-card, .pj-card.wish::after, .pj-ov, .card-print, .guess-stamp, #collecting-progress-bar.shimmer::after { animation: none !important; }
+      .pj-bulb, .pj-panel.on, .pj-stamp, .pj-spark,
+      .pj-card.wish::after, .pj-ov, .card-print, .guess-stamp, #collecting-progress-bar.shimmer::after { animation: none !important; }
       .pj-stamp { opacity: .92; }
       .pj-spark { display: none; }
       .pj-bulb { opacity: .7; }
@@ -443,9 +385,6 @@
     .pj-v-text { text-shadow: 0 3px 14px rgba(0,0,0,.7); }
 
     #pj-awards { flex-direction: row; gap: 60px; padding-bottom: 36px; }
-    .pj-aw-col { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
-    .pj-aw-col.left { flex: 1.45; }
-    .pj-aw-col.right { flex: 1; }
     .pj-aw-title { font-size: 54px; font-weight: 900; color: #f0ce7d; animation: pjRise .6s var(--ease) both; }
     .pj-aw-title small { display: block; font-size: 26px; font-weight: 700; color: #ebdcc8; margin-top: 6px; }
     .pj-podium { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 26px; }
@@ -463,15 +402,10 @@
     .pj-pod.r1 .nm { color: #ffe39a; }
     @keyframes pjGrowUp { from { transform: scaleY(0); } to { transform: scaleY(1); } }
     .pj-aw-others { font-size: 28px; color: #ebdcc8; text-align: center; animation: pjRise .6s var(--ease) 2.6s both; }
-    .pj-aw-list { display: flex; flex-direction: column; gap: 16px; }
-    .pj-aw-item { display: flex; align-items: center; gap: 20px; padding: 18px 26px; border-radius: 22px; background: rgba(12,43,44,.92); border: 2px solid rgba(226,176,74,.55); animation: pjRise .55s var(--ease) both; }
-    .pj-aw-item .av { font-size: 58px; line-height: 1; }
-    .pj-aw-item .nm { font-size: 46px; font-weight: 900; color: #fdf6ee; }
-    .pj-aw-item .to { font-size: 28px; font-weight: 700; color: #ebdcc8; margin-left: auto; white-space: nowrap; }
     .pj-aw-empty { font-size: 34px; color: #ebdcc8; line-height: 1.5; }
 
     @media (prefers-reduced-motion: reduce) {
-      .pj-master-bottom, .pj-card.flipin, .pj-card.lit.final, #pj-verdict-overlay.on, .pj-aw-title, .pj-pod .info, .pj-pod .blk, .pj-aw-others, .pj-aw-item { animation: none !important; opacity: 1; }
+      .pj-master-bottom, .pj-card.flipin, .pj-card.lit.final, #pj-verdict-overlay.on, .pj-aw-title, .pj-pod .info, .pj-pod .blk, .pj-aw-others { animation: none !important; opacity: 1; }
     }
     /* ===== v7：總覽同一排、成功亮／差一點暗；頒獎典禮兩段式；排版留白 ===== */
     .pj-ov-pair { display: flex; align-items: center; gap: 12px; white-space: nowrap; font-size: 30px; line-height: 1.2; }
@@ -553,6 +487,20 @@
     .fin-sub { position: absolute; left: 0; right: 0; top: 720px; text-align: center; font-size: 46px; font-weight: 800; color: #fdf6ee; opacity: 0; transition: opacity 1s ease 1s; text-shadow: 0 4px 18px rgba(0,0,0,.6); }
     #pj-finale.shown .fin-sub { opacity: 1; }
     @media (prefers-reduced-motion: reduce) { .fin-deco svg, #pj-finale.shown .fin-santa { animation: none !important; } }
+    /* ===== v9：開場公布猜對人數（計分板亂跳） ===== */
+    #pj-intro { gap: 0; padding-bottom: 40px; }
+    .it-line1 { font-size: 58px; font-weight: 800; color: #ebdcc8; line-height: 1.3; animation: pjRise .6s var(--ease) both; }
+    .it-row { display: flex; align-items: baseline; justify-content: center; gap: 30px; margin: 46px 0 50px; }
+    .it-jump { min-width: 230px; text-align: right; font-size: 300px; font-weight: 900; color: #fffaf0; line-height: 1; }
+    .it-unit { font-size: 120px; font-weight: 900; color: #f0ce7d; line-height: 1; }
+    .it-line2 { font-size: 58px; font-weight: 800; color: #ebdcc8; line-height: 1.3; animation: pjRise .6s var(--ease) .15s both; }
+    .it-after { margin-top: 34px; font-size: 42px; font-weight: 700; color: #f0ce7d; line-height: 1.3; opacity: 0; transform: translateY(14px); transition: opacity .6s ease .5s, transform .6s var(--ease) .5s; }
+    #pj-intro.done .it-after { opacity: 1; transform: none; }
+    .it-jump.bump { animation: itBump .18s ease-out; }
+    @keyframes itBump { from { transform: scale(1.25); opacity: .5; } to { transform: none; opacity: 1; } }
+    .it-jump.final { color: #ffe39a; text-shadow: 0 0 60px rgba(255,220,130,.9); transform-origin: 70% 85%; animation: itFinal .7s cubic-bezier(.3,1.6,.5,1) both; }
+    @keyframes itFinal { from { transform: scale(2.2); opacity: 0; } to { transform: scale(1.12); opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .it-line1, .it-line2, .it-jump { animation: none !important; } }
   </style>
 </head>
 <body class="antialiased selection:bg-vintageGold-400 selection:text-peacock-950 relative overflow-x-hidden text-base">
@@ -613,7 +561,7 @@
         <div class="pj-sub" id="pj-idle-sub">還有 8 位小主人等著收禮</div>
       </div>
       <div class="pj-panel pj-sky-panel" id="pj-rolling">
-        <div class="pj-sub">無人機燈光秀，即將排出這一輪的小主人…</div>
+        <div class="pj-sub" id="pj-rolling-sub">無人機燈光秀，即將排出這一輪的小主人…</div>
       </div>
       <div class="pj-panel pj-sky-panel" id="pj-master">
         <div class="pj-sub">這一輪的小主人</div>
@@ -629,10 +577,10 @@
         <div class="pj-overview" id="pj-overview"></div>
       </div>
       <div class="pj-panel" id="pj-awards"></div>
+      <div class="pj-panel pj-center" id="pj-intro"></div>
       <div id="pj-search" aria-hidden="true"></div>
       <div id="pj-elves"></div>
       <div id="pj-finale" aria-hidden="true"></div>
-      <div class="pj-overlay" id="pj-angel-overlay"><div id="pj-angel-inner" class="pj-verdict-card"></div></div>
       <div class="pj-overlay" id="pj-verdict-overlay"><div id="pj-verdict-decor"></div><div id="pj-verdict-inner" class="pj-verdict-card"></div></div>
     </div>
     <button type="button" id="pj-sound-btn" onclick="app.toggleSound()">🔊 啟用音效</button>
@@ -1126,7 +1074,6 @@
       isHostUnlocked: false,
       pendingHostAction: null,
       urlFetchTimers: {},
-      rollingInterval: null,
       hostPickIndex: null
     };
     const HOST_SESSION_KEY = 'sun_lab_xmas_host_session';
@@ -1305,8 +1252,8 @@
       enable() {
         try {
           this.ctx = this.ctx || new (window.AudioContext || window.webkitAudioContext)();
-          this.ctx.resume();
-          this.on = true;
+          const done = () => { if (this.ctx.state === 'running') { this.on = true; markSoundOn(); } };
+          const p = this.ctx.resume(); if (p && p.then) p.then(done, () => {}); done();
         } catch (e) { console.warn('音效無法啟用', e); }
       },
       tone(freq, dur, type = 'sine', vol = 0.2, when = 0, slideTo = null) {
@@ -1354,15 +1301,19 @@
       pop() { this.tone(520, 0.12, 'triangle', 0.18); this.tone(780, 0.22, 'triangle', 0.14, 0.07); }
     };
 
+    // 音效：一打開就自動嘗試開啟；被瀏覽器擋下的話，在畫面任何地方點一下就會開啟
+    function markSoundOn() {
+      const b = document.getElementById('pj-sound-btn');
+      if (b && !b.classList.contains('enabled')) { b.textContent = '🔊 音效已開啟'; b.classList.add('enabled'); }
+    }
+    function autoEnableSound() {
+      sfx.enable();
+      const once = () => { sfx.enable(); if (sfx.on) ['pointerdown', 'keydown', 'touchstart'].forEach(ev => removeEventListener(ev, once, true)); };
+      ['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, once, true));
+    }
+
     // ===== v4 動畫小工具 =====
     const REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // 讓某個元素的文字以「翻牌」方式換成新內容
-    function flipText(el, text, ms) {
-      if (!el) return;
-      if (REDUCE) { el.textContent = text; return; }
-      el.innerHTML = `<span class="pj-flip"${ms ? ` style="animation-duration:${Math.round(ms)}ms"` : ''}>${escapeHtml(text)}</span>`;
-    }
 
     // 投影舞台四周的跑馬燈燈泡（1920×1080 座標）
     function initBulbs() {
@@ -1628,6 +1579,21 @@
       }
     }
 
+    // ===== 派對現場時讓螢幕保持常亮（主持人手機、投影電腦） =====
+    const awake = { lock: null, want: false };
+    async function syncWakeLock(want) {
+      awake.want = want;
+      if (!('wakeLock' in navigator)) return;
+      try {
+        if (want && !awake.lock && !document.hidden) {
+          awake.lock = await navigator.wakeLock.request('screen');
+          awake.lock.addEventListener('release', () => { awake.lock = null; });
+        } else if (!want && awake.lock) { await awake.lock.release(); awake.lock = null; }
+      } catch (e) { /* 省電模式或瀏覽器不支援時就略過 */ }
+    }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && awake.want) syncWakeLock(true); });
+    ['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, () => { if (awake.want && !awake.lock) syncWakeLock(true); }, { passive: true }));
+
     function renderEventUI() {
       if (!state.eventData) {
         switchView('loading');
@@ -1658,6 +1624,7 @@
       stageDrawn.classList.add('hidden');
       stageLiveReveal.classList.add('hidden');
       if (ev.status !== 'stage') hideProjection();
+      syncWakeLock(ev.status === 'stage' && (state.isHostUnlocked || shouldShowProjection()));
       const resetBtn = document.getElementById('btn-reset-event');
       if (resetBtn) resetBtn.classList.toggle('hidden', ev.status !== 'collecting');
       const hostLoginBtn = document.getElementById('btn-host-login');
@@ -1857,7 +1824,7 @@
     }
 
     // ===== 階段三：投影舞台與主持人控制台 =====
-    const pj = { lastStepKey: '', rollTimer: null, countdownTimers: [], lastReplay: 0, hcStepKey: '' };
+    const pj = { lastStepKey: '', lastReplay: 0, hcStepKey: '' };
     const OPTION_LABELS = ['A', 'B', 'C', 'D'];
 
     function optUrl(o) { return typeof o === 'string' ? o : (o && o.url) || ''; }
@@ -1890,8 +1857,6 @@
         fitProjection();
         renderProjection(list);
       } else {
-        stopRolling();
-        clearCountdown();
         pj.lastStepKey = '';
       }
       if (state.isHostUnlocked) renderHostConsole(list);
@@ -1900,81 +1865,11 @@
 
     function hideProjection() {
       document.getElementById('projection-root').classList.remove('on');
-      stopRolling();
-      clearCountdown();
       pj.lastStepKey = '';
     }
 
-    function startRolling(cands) {
-      stopRolling();
-      const el = document.getElementById('pj-rolling-name');
-      if (!cands.length) return;
-      let delay = 55;
-      const step = () => {
-        flipText(el, cands[Math.floor(Math.random() * cands.length)].name, Math.min(delay * 0.9, 260));
-        sfx.tick();
-        delay = Math.min(delay * 1.1, 380);
-        pj.rollTimer = setTimeout(step, delay);
-      };
-      step();
-    }
-    function stopRolling() {
-      if (pj.rollTimer) { clearTimeout(pj.rollTimer); pj.rollTimer = null; }
-    }
-    function clearCountdown() {
-      pj.countdownTimers.forEach(t => clearTimeout(t));
-      pj.countdownTimers = [];
-    }
-
-    // 揭曉小天使：先放一段老電影開場倒數（3、2、1），再開始名字輪替
-    const LEADER_MS = 800;
-    function runAngelRoll(angel, master, list) {
-      clearCountdown();
-      const inner = document.getElementById('pj-angel-inner');
-      if (REDUCE) { startAngelNames(angel, master, list, inner); return; }
-      let scratches = '';
-      [22, 61, 78].forEach((x, i) => { scratches += `<span class="scratch" style="left:${x}%;animation-delay:${(i * -0.45).toFixed(2)}s"></span>`; });
-      inner.innerHTML = `<div class="pj-ov-label">送禮給 ${escapeHtml(master.name)} 的小天使，即將揭曉</div>
-        <div class="pj-leader" aria-hidden="true"><div class="sweep" id="pj-ld-sweep"></div><span class="ring r1"></span><span class="ring r2"></span>
-          <span class="cross-h"></span><span class="cross-v"></span><div class="num" id="pj-ld-num"></div>${scratches}<div class="grain"></div><div class="vignette"></div></div>`;
-      [3, 2, 1].forEach((n, i) => pj.countdownTimers.push(setTimeout(() => {
-        const num = document.getElementById('pj-ld-num'), sw = document.getElementById('pj-ld-sweep');
-        if (!num || !sw) return;
-        num.textContent = n;
-        [num, sw].forEach(el => { el.classList.remove('go'); void el.offsetWidth; el.classList.add('go'); });
-        sfx.beep();
-      }, i * LEADER_MS)));
-      pj.countdownTimers.push(setTimeout(() => startAngelNames(angel, master, list, inner), 3 * LEADER_MS));
-    }
-
-    function startAngelNames(angel, master, list, inner) {
-      const pool = list.filter(m => m.id !== master.id);
-      inner.innerHTML = `<div class="pj-ov-label">送禮給 ${escapeHtml(master.name)} 的小天使是…</div>
-        <div class="pj-angel-slot" id="pj-angel-slot"><span class="av" id="pj-as-av"></span><span class="nm" id="pj-as-nm"></span></div>`;
-      const show = (m, ms) => {
-        document.getElementById('pj-as-av').textContent = avatarOf(m);
-        flipText(document.getElementById('pj-as-nm'), m.name, ms);
-      };
-      const seq = [];
-      let t = 0, d = 50, prev = null;
-      while (t < 3900) {
-        let m;
-        do { m = pool[Math.floor(Math.random() * pool.length)]; } while (pool.length > 2 && (m === prev || m.id === angel.id));
-        seq.push({ at: t, m, d });
-        prev = m; t += d; d *= 1.13;
-      }
-      seq.forEach(({ at, m, d }) => pj.countdownTimers.push(setTimeout(() => { show(m, Math.min(d * 0.9, 260)); sfx.tick(); }, at)));
-      pj.countdownTimers.push(setTimeout(() => {
-        show(angel, 320);
-        const slot = document.getElementById('pj-angel-slot');
-        if (slot) slot.classList.add('locked');
-        inner.querySelector('.pj-ov-label').textContent = `送禮給 ${master.name} 的小天使是`;
-        sfx.fanfare();
-      }, t + 250));
-    }
-
     function pjShow(panelId) {
-      ['pj-idle', 'pj-rolling', 'pj-master', 'pj-gifts', 'pj-done', 'pj-awards'].forEach(id => {
+      ['pj-idle', 'pj-rolling', 'pj-master', 'pj-gifts', 'pj-done', 'pj-awards', 'pj-intro'].forEach(id => {
         document.getElementById(id).classList.toggle('on', id === panelId);
       });
     }
@@ -2111,13 +2006,20 @@
       const c = document.createElement('canvas'); c.width = 1920; c.height = 440;
       const g = c.getContext('2d');
       let size = 320;
-      const setFont = () => { g.font = `900 ${size}px "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif`; };
+      // 無人機排字用粗黑體：明體的細橫線用光點排出來會看不清楚
+      const setFont = () => { g.font = `900 ${size}px "PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",sans-serif`; };
       setFont();
       while (g.measureText(name).width > 1500 && size > 120) { size -= 10; setFont(); }
       g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.fillText(name, 960, 220);
-      const d = g.getImageData(0, 0, 1920, 440).data, pts = [], step = 8;
-      for (let y = 0; y < 440; y += step) for (let x = 0; x < 1920; x += step) if (d[(y * 1920 + x) * 4 + 3] > 140) pts.push([x, y - 220 + 500]);
-      return pts.length > 640 ? shuffleArray(pts).slice(0, 640) : pts;
+      const d = g.getImageData(0, 0, 1920, 440).data;
+      // 用整齊的格點取樣：格子由細到粗，找到點數不超過 700 的那一種，排出來像 LED 字一樣清楚
+      let pts = [];
+      for (let step = 7; step <= 16; step++) {
+        pts = [];
+        for (let y = 0; y < 440; y += step) for (let x = 0; x < 1920; x += step) if (d[(y * 1920 + x) * 4 + 3] > 140) pts.push([x, y - 220 + 500]);
+        if (pts.length <= 700) break;
+      }
+      return pts;
     }
     const byX = arr => arr.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
     function formationGround(n) {
@@ -2144,6 +2046,12 @@
       return byX(fitShape(pts.slice(0, n)));
     }
     function formationName(name) { return byX(nameTargets(name).map(p => [p[0], p[1], 'gold'])); }
+    // 「下半場」字樣：紅、白、綠交錯，跟金色的名字區分開
+    function formationWord(word, n) {
+      const pts = nameTargets(word).map(p => { const k = Math.random(); return [p[0], p[1], k < .5 ? 'red' : k < .8 ? 'white' : 'green']; });
+      const out = []; for (let i = 0; i < n; i++) out.push(pts[Math.floor(i * pts.length / n)] || [960, 500, 'white']);
+      return byX(out);
+    }
     // 在一個範圍內隨機撒點，inside(x, y) 回傳顏色（不在圖形裡回傳 null）
     const fitShape = pts => pts.map(p => [960 + (p[0] - 960) * .85, 500 + (p[1] - 500) * .85 + 55, p[2]]);
     function sampleShape(n, x0, y0, x1, y1, inside) {
@@ -2206,6 +2114,43 @@
         return null;
       });
     }
+    function formationBell(n) {
+      return sampleShape(n, 660, 160, 1260, 860, (x, y) => {
+        if (inC(x, y, 960, 805, 42)) return 'gold';                                         // 鈴舌
+        if (inC(x, y, 880, 235, 48) || inC(x, y, 1040, 235, 48) || inC(x, y, 960, 245, 30)) return 'red';   // 蝴蝶結
+        if (y >= 280 && y <= 760) {                                                          // 鈴身：上窄下寬
+          const t = (y - 280) / 480, half = 120 + 170 * Math.pow(t, 1.6);
+          if (Math.abs(x - 960) <= half) return (y > 700 && y < 730) ? 'white' : 'gold';
+        }
+        if (y > 300 && y <= 330 && Math.abs(x - 960) < 150) return 'gold';
+        return null;
+      });
+    }
+    function formationCane(n) {
+      // 拐杖糖：一條勾起來的粗線，沿著長度紅白相間
+      const path = []; for (let i = 0; i <= 60; i++) { const a = Math.PI + (i / 60) * Math.PI; path.push([960 + 130 + Math.cos(a) * 130, 330 + Math.sin(a) * 130]); }
+      for (let i = 1; i <= 40; i++) path.push([1090, 330 + (i / 40) * 520]);
+      const lens = [0]; for (let i = 1; i < path.length; i++) lens.push(lens[i - 1] + Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]));
+      return sampleShape(n, 760, 170, 1180, 880, (x, y) => {
+        let best = 1e9, at = 0;
+        for (let i = 1; i < path.length; i++) { const d = segDist(x, y, ...path[i - 1], ...path[i]); if (d < best) { best = d; at = lens[i]; } }
+        if (best > 46) return null;
+        return Math.floor((at + (y - x) * .35) / 70) % 2 ? 'red' : 'white';
+      });
+    }
+    function formationStocking(n) {
+      // 聖誕襪：直筒往下，腳尖往右翹出去
+      return sampleShape(n, 760, 170, 1260, 860, (x, y) => {
+        if (x >= 820 && x <= 1050 && y >= 190 && y <= 290) return 'white';                   // 白色毛邊
+        const leg = x >= 845 && x <= 1025 && y > 290 && y <= 660;
+        const foot = segDist(x, y, 935, 680, 1150, 720) < 85;
+        if (!(leg || foot)) return null;
+        if (inC(x, y, 935, 440, 42)) return 'gold';                                           // 襪子上的星星
+        if (y > 560 && y < 588 && leg) return 'green';                                       // 綠色條紋
+        if (segDist(x, y, 1150, 720, 1150, 720) < 70) return 'white';                         // 白色腳尖
+        return 'red';
+      });
+    }
     function formationText(text, maxW, cap) {
       const c = document.createElement('canvas'); c.width = 1920; c.height = 440;
       const g = c.getContext('2d'); let size = 230;
@@ -2227,12 +2172,18 @@
       sky.cv.classList.add('on');
       if (!sky.raf) sky.raf = requestAnimationFrame(skyTick);
     }
-    function skyShow(name, full, onFormed) {
+    function skyShow(name, full, onFormed, half2) {
       const nameF = formationName(name), n = nameF.length;
-      const steps = full
-        ? [{ f: formationGround(n), at: 0 }, { f: formationGrid(n), at: 300, dur: 1400 }, { f: formationTree(n), at: 2100, dur: 1300 },
-           { f: formationSnowman(n), at: 4000, dur: 1300 }, { f: formationGingerbread(n), at: 5900, dur: 1300 }, { f: nameF, at: 7800, dur: 3000 }]
-        : [{ f: formationGround(n), at: 0 }, { f: nameF, at: 200, dur: 1600 }];
+      // 上半場：聖誕樹 → 雪人 → 薑餅人；下半場（第二圈）：鈴鐺 → 拐杖糖 → 聖誕襪
+      const steps = !full
+        ? [{ f: formationGround(n), at: 0 }, { f: nameF, at: 200, dur: 1600 }]
+        : half2
+          // 下半場：先排出「下半場」三個字 → 鈴鐺 → 拐杖糖 → 聖誕襪 → 名字
+          ? [{ f: formationGround(n), at: 0 }, { f: formationWord('下半場', n), at: 300, dur: 1600 }, { f: formationBell(n), at: 3400, dur: 1300 },
+             { f: formationCane(n), at: 5300, dur: 1300 }, { f: formationStocking(n), at: 7200, dur: 1300 }, { f: nameF, at: 9100, dur: 3000 }]
+          // 上半場：方陣 → 聖誕樹 → 雪人 → 薑餅人 → 名字
+          : [{ f: formationGround(n), at: 0 }, { f: formationGrid(n), at: 300, dur: 1400 }, { f: formationTree(n), at: 2100, dur: 1300 },
+             { f: formationSnowman(n), at: 4000, dur: 1300 }, { f: formationGingerbread(n), at: 5900, dur: 1300 }, { f: nameF, at: 7800, dur: 3000 }];
       skyRun(steps, name, onFormed);
     }
     // 圓滿落幕：星星 → 雪花 → 禮物 → Merry Christmas!
@@ -2241,7 +2192,7 @@
       skyRun([{ f: formationGround(n), at: 0 }, { f: formationStar(n), at: 300, dur: 1500 }, { f: formationSnowflake(n), at: 2500, dur: 1400 },
               { f: formationGift(n), at: 4600, dur: 1400 }, { f: formationTree(n), at: 6700, dur: 1400 }, { f: txt, at: 8800, dur: 3000 }], '__finale__', onFormed);
     }
-    function skyRoll(name, onFormed) { skyShow(name, true, onFormed); }
+    function skyRoll(name, onFormed, half2) { skyShow(name, true, onFormed, half2); }
     function skyForm(name, onFormed) { if (sky.raf && sky.name === name && sky.mode === 'show') return; skyShow(name, false, onFormed); }
     function skyStop() { if (!sky.cv) return; sky.cv.classList.remove('on'); cancelAnimationFrame(sky.raf); sky.raf = 0; sky.mode = 'off'; sky.name = ''; }
     const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -2548,6 +2499,46 @@
       skyFinale(() => { box.classList.add('shown'); triggerConfettiBurst(); setTimeout(triggerConfettiBurst, 1500); sfx.victory(); });
     }
 
+
+    // ===== 開場：公布「幾位小天使猜中了小主人的禮物」（依網站上標記的猜測），計分板亂跳樣式 =====
+    function countCorrectGuesses(list) {
+      const byId = Object.fromEntries(list.map(m => [m.id, m]));
+      let right = 0, marked = 0;
+      list.forEach(m => {
+        if (typeof m.guessedOptionIndex !== 'number') return;
+        marked++;
+        const master = byId[m.targetMemberId], o = (m.quizOptions || [])[m.guessedOptionIndex];
+        if (master && o && optUrl(o) === master.wishUrl) right++;
+      });
+      return { right, marked, total: list.length };
+    }
+    function clearIntroTimers() { (pj.introTimers || []).forEach(t => clearTimeout(t)); pj.introTimers = []; }
+    function runIntro(list) {
+      clearIntroTimers();
+      const { right, total } = countCorrectGuesses(list);
+      const box = document.getElementById('pj-intro');
+      const after = right === 0 ? '竟然沒有人猜中！今晚的誤導王們大獲全勝' : right === total ? '全部都猜中了！大家也太懂彼此了吧' : '其他人…今晚到底被誰誤導了？';
+      const T = (fn, ms) => pj.introTimers.push(setTimeout(fn, ms));
+      box.innerHTML = `<div class="it-line1">本次 ${total} 位小天使中</div>
+        <div class="it-row"><div class="it-jump" id="it-jump">0</div><div class="it-unit">人</div></div>
+        <div class="it-line2">在網站上猜中了小主人本人想要的禮物</div>
+        <div class="it-after">${after}</div>`;
+      box.classList.remove('done');
+      const el = document.getElementById('it-jump');
+      const land = () => { el.textContent = right; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('final'); box.classList.add('done');
+        sfx.thunk(); setTimeout(() => sfx.fanfare(), 150); if (right > 0) triggerConfettiBurst(); };
+      if (REDUCE) { land(); return; }
+      // 數字在 0～總人數之間亂跳，越跳越慢，最後定格
+      let t = 300, d = 60, last = -1;
+      while (d < 420) {
+        T(() => { let v; do { v = Math.floor(Math.random() * (total + 1)); } while (v === last && total > 0); last = v;
+          el.textContent = v; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); sfx.tick(); }, t);
+        t += d; d *= 1.12;
+      }
+      T(land, t + 300);
+    }
+    function hideIntro() { clearIntroTimers(); const b = document.getElementById('pj-intro'); if (b) b.classList.remove('done'); }
+
     function renderProjection(list) {
       const st = state.eventData.stageState || { step: 'idle' };
       const revealed = list.filter(m => m.revealedInStage).length;
@@ -2557,16 +2548,15 @@
       const master = st.currentMasterId ? state.membersMap[st.currentMasterId] : null;
       const angel = master ? getAngelOf(master.id, list) : null;
       const verdictOv = document.getElementById('pj-verdict-overlay');
-      document.getElementById('pj-angel-overlay').classList.remove('on');
 
       const stepKey = `${st.step}_${st.currentMasterId || ''}`;
       const isNewStep = stepKey !== pj.lastStepKey;
       pj.lastStepKey = stepKey;
 
-      stopRolling(); clearCountdown();
       if (st.step !== 'angel_revealed') cancelSearch();
       if (st.step !== 'verdict_shown') { verdictOv.classList.remove('on'); clearChase(); pj.verdictReady = false; }
       if (st.step !== 'rolling' && st.step !== 'master_picked' && st.step !== 'finale') skyStop();
+      if (st.step !== 'intro_stats') hideIntro();
       if (st.step !== 'finale') hideFinale();
       if (st.step !== 'awards_correct') hideAwardsCorrect();
 
@@ -2575,9 +2565,10 @@
 
       if (st.step === 'rolling') {
         pjShow('pj-rolling');
+        document.getElementById('pj-rolling-sub').textContent = revealed > 0 ? '下半場！無人機燈光秀，即將排出下一位小主人…' : '無人機燈光秀，即將排出這一輪的小主人…';
         if (isNewStep) {
           const pool = list.filter(m => !m.revealedInStage);
-          skyRoll(master ? master.name : (pool[0] || {}).name || '？', () => sfx.ding());
+          skyRoll(master ? master.name : (pool[0] || {}).name || '？', () => sfx.ding(), revealed > 0);
         }
       } else if (st.step === 'master_picked') {
         pjShow('pj-master');
@@ -2611,6 +2602,9 @@
       } else if (st.step === 'awards_correct') {
         pjShow(null);
         if (isNewStep) renderAwardsCorrect(list);
+      } else if (st.step === 'intro_stats') {
+        pjShow('pj-intro');
+        if (isNewStep) runIntro(list);
       } else if (st.step === 'finale') {
         pjShow(null);
         if (isNewStep) runFinale();
@@ -2681,7 +2675,7 @@
       let label = '', main = '', actions = '';
       if (st.step === 'rolling') {
         label = '無人機燈光秀進行中';
-        main = '<div class="text-xl font-black text-cream-100">正在抽出小主人…（約 12 秒）</div>';
+        main = `<div class="text-xl font-black text-cream-100">正在抽出小主人…（約 ${revealed > 0 ? 14 : 12} 秒）</div>`;
         if (!pj.rollingSeenAt || pj.rollingKey !== stepKey) {
           pj.rollingSeenAt = Date.now(); pj.rollingKey = stepKey;
           setTimeout(() => { if (state.eventData) renderEventUI(); }, 15500);
@@ -2729,6 +2723,10 @@
         label = '全部揭曉完畢';
         main = '<div class="text-lg font-bold text-cream-100">投影正在顯示全部配對總覽，聖誕快樂！</div>';
         actions = btn('🏆 頒獎典禮：送對禮小天使', 'app.showAwardsCorrect()');
+      } else if (st.step === 'intro_stats') {
+        label = '開場：公布猜對人數';
+        main = '<div class="text-lg font-bold text-cream-100">投影正在公布有幾位小天使猜中，看完就可以開始抽小主人</div>';
+        actions = btn('抽出小主人', 'app.drawNextMaster()');
       } else if (st.step === 'awards_correct') {
         label = '頒獎典禮（1 / 2）';
         main = '<div class="text-lg font-bold text-cream-100">小精靈正在搬出送對禮小天使的禮物</div>';
@@ -2748,7 +2746,7 @@
         } else {
           label = st.circleEnded ? '這一圈結束了' : '第一步：抽小主人';
           main = `<div class="text-lg font-bold text-cream-100">還有 ${unrevealed.length} 位小主人</div>`;
-          actions = btn('抽出小主人', 'app.drawNextMaster()');
+          actions = (revealed === 0 && !st.circleEnded ? btn('📊 開場：公布猜對人數', 'app.showIntroStats()', false) : '') + btn('抽出小主人', 'app.drawNextMaster()');
         }
       }
       document.getElementById('hc-step-label').textContent = label;
@@ -2768,6 +2766,7 @@
       else if (st.step === 'done') text = '全部揭曉完畢，聖誕快樂！';
       else if (['awards', 'awards_correct', 'awards_mis'].includes(st.step)) text = '頒獎典禮進行中，請看大螢幕！';
       else if (st.step === 'finale') text = 'Merry Christmas！聖誕大亂鬥圓滿落幕';
+      else if (st.step === 'intro_stats') text = '開場：公布有幾位小天使猜中，請看大螢幕！';
       document.getElementById('fallback-text').textContent = text;
       document.getElementById('fallback-progress').textContent = `已揭曉 ${revealed} / ${list.length} 組`;
     }
@@ -3343,12 +3342,13 @@
         const unrevealed = Object.values(state.membersMap).filter(m => !m.revealedInStage);
         if (unrevealed.length === 0) return;
         const chosenMaster = unrevealed[Math.floor(Math.random() * unrevealed.length)];
+        const isHalf2 = Object.values(state.membersMap).some(m => m.revealedInStage);
         clearTimeout(state.rollTimeoutId);
         pj.rollingKey = '';
         await this.setStage({ step: 'rolling', rollId: Date.now(), currentMasterId: chosenMaster.id });
         state.rollTimeoutId = setTimeout(() => {
           this.setStage({ step: 'master_picked', currentMasterId: chosenMaster.id });
-        }, 12000);
+        }, isHalf2 ? 13500 : 12000);
       },
 
       revealCurrentAngel() {
@@ -3375,6 +3375,10 @@
 
       showAwardsMis() {
         this.setStage({ step: 'awards_mis' });
+      },
+
+      showIntroStats() {
+        this.setStage({ step: 'intro_stats' });
       },
 
       showFinale() {
@@ -3536,9 +3540,7 @@
 
       toggleSound() {
         sfx.enable();
-        const b = document.getElementById('pj-sound-btn');
-        if (b) { b.textContent = '🔊 音效已開啟'; b.classList.add('enabled'); }
-        sfx.ding();
+        setTimeout(() => sfx.ding(), 50);
       },
 
       openVerifyPinModal(memberId) {
@@ -3688,6 +3690,8 @@
     async function bootstrap() {
       initSnowflakes();
       initBulbs();
+      try { document.fonts.load('900 100px "Noto Serif TC"', '一二三ABC'); } catch (e) {}
+      autoEnableSound();
       buildXmasBg(document.getElementById('xmas-bg'), 36);
       buildXmasBg(document.getElementById('pj-xmas-bg'), 60);
       document.addEventListener('visibilitychange', () => document.body.classList.toggle('paused', document.hidden));
