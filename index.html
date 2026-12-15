@@ -507,6 +507,7 @@
   .dt-slot.f{border-style:solid;border-color:#e2b04a;background:#0b2224;color:#fdf6ee}
   .dt-slot.hov{background:rgba(226,176,74,.2)}
   .dt-ghost{position:fixed;z-index:100;pointer-events:none;transform:translate(-50%,-50%) scale(1.08);box-shadow:0 10px 24px rgba(0,0,0,.45)}
+  #pj-guesses-scroll::-webkit-scrollbar{display:none}
   .dt-card{background:#0b2224;border:1px solid rgba(226,176,74,.3);border-radius:16px;padding:10px}
 </style>
 </head>
@@ -584,6 +585,7 @@
         <div class="pj-overview" id="pj-overview"></div>
       </div>
       <div class="pj-panel" id="pj-awards"></div>
+      <div class="pj-panel" id="pj-guesses"><div id="pj-guesses-scroll" style="flex:1;min-height:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none"></div></div>
       <div class="pj-panel pj-center" id="pj-intro"></div>
       <div id="pj-search" aria-hidden="true"></div>
       <div id="pj-elves"></div>
@@ -2468,12 +2470,20 @@
       document.getElementById('dt-rows').innerHTML = dt.rows.map((r, i) => `<div class="flex items-center gap-2"><span class="w-4 text-xs text-cream-200/50">${i + 1}</span>${slot(i, 'f')}<span class="text-lg">➡️</span>${slot(i, 't')}</div>`).join('');
       document.getElementById('dt-view').innerHTML = dtViewHtml(list) || '<div class="text-xs text-cream-200/60">還沒有人的猜測，選好猜的人、填完按「儲存猜測」就會出現在這裡。</div>';
     }
-    function dtFullHtml(list) {
+    function dtFullHtml(list, pjMode) {
       const G = (state.eventData && state.eventData.detectiveGuesses) || {}, byId = state.membersMap;
       const ids = list.map(m => m.id).filter(id => (G[id] || []).length);
-      if (!ids.length) return '<div class="h-full flex items-center justify-center text-2xl font-black text-cream-200/70">還沒有人登記推理</div>';
+      if (!ids.length) return pjMode ? '<div style="height:100%;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:900">這次沒有人登記推理</div>' : '<div class="h-full flex items-center justify-center text-2xl font-black text-cream-200/70">還沒有人登記推理</div>';
       return ids.map((id, i) => {
         const m = byId[id] || {}, comps = dtComponents(G[id]);
+        if (pjMode) return `<section style="height:100%;scroll-snap-align:start;display:flex;flex-direction:column">
+          <div style="text-align:center">
+            <div style="font-size:30px;font-weight:700;color:#f0ce7d;letter-spacing:.12em">🔍 揭曉每個人的猜測・${i + 1} / ${ids.length}</div>
+            <div style="font-size:96px;font-weight:900;line-height:1.15;color:#fdf6ee">${escapeHtml(avatarOf(m))} ${escapeHtml(m.name)} 的推理</div>
+            <div style="font-size:34px;color:#ebdcc8">猜了 ${G[id].length} 組・${comps.length} 個圓・箭頭＝左邊的人送禮給右邊的人</div>
+          </div>
+          <div style="flex:1;min-height:0;display:flex;gap:40px;justify-content:center;align-items:stretch;padding:24px 0 40px">${comps.map(c => `<div style="flex:1;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center">${dtRingSvg(c, true)}</div>`).join('')}</div>
+        </section>`;
         return `<section style="height:100vh;height:100dvh;scroll-snap-align:start" class="flex flex-col px-4 sm:px-10 pt-6 pb-4">
           <div class="text-center">
             <div class="text-sm sm:text-base font-bold text-vintageGold-300 tracking-widest">🔍 大家的偵探推理・${i + 1} / ${ids.length}</div>
@@ -2802,6 +2812,12 @@
       } else if (st.step === 'finale') {
         pjShow(null);
         if (isNewStep) runFinale();
+      } else if (st.step === 'guesses') {
+        pjShow('pj-guesses');
+        const sc = document.getElementById('pj-guesses-scroll'), key = JSON.stringify(state.eventData.detectiveGuesses || {});
+        if (isNewStep || pj.guessKey !== key) { pj.guessKey = key; sc.innerHTML = dtFullHtml(list, true); sc.scrollTop = 0; }
+        const sec = sc.children[st.gi || 0];
+        if (sec) setTimeout(() => sc.scrollTo({ top: sec.offsetTop, behavior: REDUCE ? 'auto' : 'smooth' }), 60);
       } else if (st.step === 'awards_detective') {
         pjShow('pj-awards');
         if (isNewStep) { renderDetectiveAwards(list); setTimeout(triggerConfettiBurst, 2500); setTimeout(() => sfx.victory(), 2300); }
@@ -2920,10 +2936,16 @@
         label = '全部揭曉完畢';
         main = '<div class="text-lg font-bold text-cream-100">投影正在顯示全部配對總覽，聖誕快樂！</div>';
         actions = btn('🏆 頒獎典禮：送對禮小天使', 'app.showAwardsCorrect()');
+      } else if (st.step === 'guesses') {
+        const G = state.eventData.detectiveGuesses || {}, ids = list.slice().sort((a, b) => a.order - b.order).map(m => m.id).filter(id => (G[id] || []).length);
+        const gi = Math.min(st.gi || 0, Math.max(0, ids.length - 1)), cur = state.membersMap[ids[gi]];
+        label = `開場（1 / 2）：揭曉每個人的猜測（${ids.length ? gi + 1 : 0} / ${ids.length}）`;
+        main = `<div class="text-2xl font-black font-serif text-cream-100">${cur ? `${avatarOf(cur)} ${escapeHtml(cur.name)} 的推理` : '沒有人登記推理'}</div><p class="text-xs text-cream-200/70">按上一位、下一位，投影會跟著翻頁。</p>`;
+        actions = `<div class="grid grid-cols-2 gap-2.5">${btn('◀ 上一位', 'app.dtGuessNav(-1)', false, gi <= 0)}${btn('下一位 ▶', 'app.dtGuessNav(1)', false, gi >= ids.length - 1)}</div>` + btn('📊 下一步：公布猜對人數', 'app.showIntroStats()');
       } else if (st.step === 'intro_stats') {
-        label = '開場：公布猜對人數';
-        main = '<div class="text-lg font-bold text-cream-100">投影正在公布有幾位小天使猜中，看完就可以開始抽小主人</div>';
-        actions = btn('抽出小主人', 'app.drawNextMaster()');
+        label = '開場（2 / 2）：公布猜對人數';
+        main = '<div class="text-lg font-bold text-cream-100">投影正在公布有幾位小天使猜中</div>';
+        actions = btn('下一步：準備抽小主人', 'app.readyToDraw()');
       } else if (st.step === 'awards_correct') {
         label = '頒獎典禮（1 / 3）';
         main = '<div class="text-lg font-bold text-cream-100">小精靈正在搬出送對禮小天使的禮物</div>';
@@ -2947,7 +2969,7 @@
         } else {
           label = st.circleEnded ? '這一圈結束了' : '第一步：抽小主人';
           main = `<div class="text-lg font-bold text-cream-100">還有 ${unrevealed.length} 位小主人</div>`;
-          actions = (revealed === 0 && !st.circleEnded ? btn('📊 開場：公布猜對人數', 'app.showIntroStats()', false) : '') + btn('抽出小主人', 'app.drawNextMaster()');
+          actions = (revealed === 0 && !st.circleEnded && !st.introDone ? btn('📊 開場：公布猜對人數', 'app.showIntroStats()', false) : '') + btn('抽出小主人', 'app.drawNextMaster()');
         }
       }
       document.getElementById('hc-step-label').textContent = label;
@@ -2968,6 +2990,7 @@
       else if (['awards', 'awards_correct', 'awards_mis', 'awards_detective'].includes(st.step)) text = '頒獎典禮進行中，請看大螢幕！';
       else if (st.step === 'finale') text = 'Merry Christmas！聖誕大亂鬥圓滿落幕';
       else if (st.step === 'intro_stats') text = '開場：公布有幾位小天使猜中，請看大螢幕！';
+      else if (st.step === 'guesses') text = '開場：揭曉每個人的猜測，請看大螢幕！';
       document.getElementById('fallback-text').textContent = text;
       document.getElementById('fallback-progress').textContent = `已揭曉 ${revealed} / ${list.length} 組`;
     }
@@ -3517,9 +3540,11 @@
         if (!state.isHostUnlocked || !isHostDevice()) return;
         if (!confirm('確定要開啟派對現場揭曉舞台嗎？投影畫面會切換到揭曉畫面。')) return;
         try {
+          const dg = state.eventData.detectiveGuesses || {};
+          const hasGuess = Object.keys(dg).some(k => (dg[k] || []).length);
           await updateDoc(getEventDocRef(), {
             status: 'stage',
-            stageState: { step: 'idle' }
+            stageState: hasGuess ? { step: 'guesses', gi: 0 } : { step: 'idle' }
           });
           showToast('🎙️ 已進入派對現場揭曉舞台！', 'success');
         } catch (err) {
@@ -3625,6 +3650,17 @@
           await updateDoc(getEventDocRef(), { [`detectiveGuesses.${dt.gid}`]: pairs });
           showToast(`已儲存 ${(state.membersMap[dt.gid] || {}).name || ''} 的 ${pairs.length} 組猜測`, 'success');
         } catch (e) { console.error(e); fail('儲存失敗，請再按一次'); }
+      },
+
+      dtGuessNav(d) {
+        const st = state.eventData && state.eventData.stageState, G = (state.eventData && state.eventData.detectiveGuesses) || {};
+        const n = Object.keys(G).filter(k => (G[k] || []).length).length;
+        if (!st || st.step !== 'guesses') return;
+        this.setStage({ step: 'guesses', gi: Math.max(0, Math.min(n - 1, (st.gi || 0) + d)) });
+      },
+
+      readyToDraw() {
+        this.setStage({ step: 'idle', introDone: true });
       },
 
       showIntroStats() {
