@@ -585,7 +585,7 @@
         <div class="pj-overview" id="pj-overview"></div>
       </div>
       <div class="pj-panel" id="pj-awards"></div>
-      <div class="pj-panel" id="pj-guesses"><div id="pj-guesses-scroll" style="flex:1;min-height:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none"></div></div>
+      <div class="pj-panel" id="pj-guesses" style="min-height:0;overflow:hidden"><div id="pj-guesses-scroll" style="flex:1;min-height:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none"></div></div>
       <div class="pj-panel pj-center" id="pj-intro"></div>
       <div id="pj-search" aria-hidden="true"></div>
       <div id="pj-elves"></div>
@@ -1922,7 +1922,7 @@
     }
 
     function pjShow(panelId) {
-      ['pj-idle', 'pj-rolling', 'pj-master', 'pj-gifts', 'pj-done', 'pj-awards', 'pj-intro'].forEach(id => {
+      ['pj-idle', 'pj-rolling', 'pj-master', 'pj-gifts', 'pj-done', 'pj-awards', 'pj-intro', 'pj-guesses'].forEach(id => {
         document.getElementById(id).classList.toggle('on', id === panelId);
       });
     }
