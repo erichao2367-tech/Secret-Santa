@@ -585,7 +585,7 @@
         <div class="pj-overview" id="pj-overview"></div>
       </div>
       <div class="pj-panel" id="pj-awards"></div>
-      <div class="pj-panel" id="pj-guesses" style="min-height:0;overflow:hidden"><div id="pj-guesses-scroll" style="flex:1;min-height:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none"></div></div>
+      <div class="pj-panel" id="pj-guesses" style="min-height:0;overflow:hidden;position:relative"><div id="pj-guesses-scroll" style="position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch"></div></div>
       <div class="pj-panel pj-center" id="pj-intro"></div>
       <div id="pj-search" aria-hidden="true"></div>
       <div id="pj-elves"></div>
@@ -720,15 +720,6 @@
                 <!-- 由 JS 動態渲染選項 A, B, C, D -->
               </div>
             </div>
-          </div>
-
-          <!-- 所有人都看得到：大家的偵探推理 -->
-          <div id="detective-public-banner" class="hidden festive-card rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div class="text-center sm:text-left">
-              <h4 class="text-base sm:text-lg font-black text-cream-100">🔍 大家的偵探推理</h4>
-              <p id="detective-public-sub" class="text-xs sm:text-sm text-cream-200/80">看看每個人猜的「誰是誰的小天使」，派對最後揭曉誰是線索大師！</p>
-            </div>
-            <button type="button" onclick="app.openDetectiveView()" class="btn-secondary w-full sm:w-auto whitespace-nowrap px-6 py-3.5 rounded-xl text-sm sm:text-base">🔍 看大家的推理</button>
           </div>
 
           <!-- 偵探登記：主持人在開始正式舞台前，登記大家對配對的猜測 -->
@@ -1745,9 +1736,6 @@
         statusPill.textContent = '🕵️ 階段二：小天使四選一心理戰';
         stageDrawn.classList.remove('hidden');
         if (state.isHostUnlocked) renderDetective(membersList);
-        const dtG = ev.detectiveGuesses || {}, dtN = Object.keys(dtG).filter(k => (dtG[k] || []).length).length;
-        document.getElementById('detective-public-banner').classList.toggle('hidden', dtN === 0);
-        document.getElementById('detective-public-sub').textContent = `已經有 ${dtN} 位偵探登記推理，看看大家猜的「誰是誰的小天使」，派對最後揭曉誰是線索大師！`;
         const dtModal = document.getElementById('modal-detective-view');
         if (dtModal && !dtModal.classList.contains('hidden')) { const bd = document.getElementById('dtv-body'), st = bd.scrollTop; bd.innerHTML = dtFullHtml(membersList); bd.scrollTop = st; }
 
@@ -2482,7 +2470,7 @@
             <div style="font-size:96px;font-weight:900;line-height:1.15;color:#fdf6ee">${escapeHtml(avatarOf(m))} ${escapeHtml(m.name)} 的推理</div>
             <div style="font-size:34px;color:#ebdcc8">猜了 ${G[id].length} 組・${comps.length} 個圓・箭頭＝左邊的人送禮給右邊的人</div>
           </div>
-          <div style="flex:1;min-height:0;display:flex;gap:40px;justify-content:center;align-items:stretch;padding:24px 0 40px">${comps.map(c => `<div style="flex:1;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center">${dtRingSvg(c, true)}</div>`).join('')}</div>
+          <div style="height:620px;display:flex;gap:40px;justify-content:center;align-items:stretch;padding-top:24px">${comps.map(c => `<div style="flex:1;min-width:0;height:596px;display:flex;align-items:center;justify-content:center">${dtRingSvg(c, true)}</div>`).join('')}</div>
         </section>`;
         return `<section style="height:100vh;height:100dvh;scroll-snap-align:start" class="flex flex-col px-4 sm:px-10 pt-6 pb-4">
           <div class="text-center">
@@ -2816,8 +2804,13 @@
         pjShow('pj-guesses');
         const sc = document.getElementById('pj-guesses-scroll'), key = JSON.stringify(state.eventData.detectiveGuesses || {});
         if (isNewStep || pj.guessKey !== key) { pj.guessKey = key; sc.innerHTML = dtFullHtml(list, true); sc.scrollTop = 0; }
-        const sec = sc.children[st.gi || 0];
-        if (sec) setTimeout(() => sc.scrollTo({ top: sec.offsetTop, behavior: REDUCE ? 'auto' : 'smooth' }), 60);
+        setTimeout(() => {
+          // 每頁高度直接設成可視高度（像素），避免部分瀏覽器（如 Safari）把 100% 高度算成 0
+          const h = sc.clientHeight || (document.getElementById('pj-guesses').clientHeight) || 900;
+          [...sc.children].forEach(c => { c.style.height = h + 'px'; });
+          const sec = sc.children[st.gi || 0];
+          if (sec) sc.scrollTo({ top: (st.gi || 0) * h, behavior: REDUCE ? 'auto' : 'smooth' });
+        }, 60);
       } else if (st.step === 'awards_detective') {
         pjShow('pj-awards');
         if (isNewStep) { renderDetectiveAwards(list); setTimeout(triggerConfettiBurst, 2500); setTimeout(() => sfx.victory(), 2300); }
