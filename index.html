@@ -501,7 +501,14 @@
     .it-jump.final { color: #ffe39a; text-shadow: 0 0 60px rgba(255,220,130,.9); transform-origin: 70% 85%; animation: itFinal .7s cubic-bezier(.3,1.6,.5,1) both; }
     @keyframes itFinal { from { transform: scale(2.2); opacity: 0; } to { transform: scale(1.12); opacity: 1; } }
     @media (prefers-reduced-motion: reduce) { .it-line1, .it-line2, .it-jump { animation: none !important; } }
-  </style>
+    .dt-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:12px;background:#0b2224;border:1px solid rgba(226,176,74,.45);color:#fdf6ee;font-weight:700;font-size:13px;touch-action:none;user-select:none;cursor:grab}
+  .dt-chip.sel{background:rgba(226,176,74,.25);border-color:#e2b04a}
+  .dt-slot{flex:1;min-width:0;height:40px;border-radius:12px;border:1.5px dashed rgba(226,176,74,.45);display:flex;align-items:center;justify-content:center;color:rgba(253,246,238,.35);font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden}
+  .dt-slot.f{border-style:solid;border-color:#e2b04a;background:#0b2224;color:#fdf6ee}
+  .dt-slot.hov{background:rgba(226,176,74,.2)}
+  .dt-ghost{position:fixed;z-index:100;pointer-events:none;transform:translate(-50%,-50%) scale(1.08);box-shadow:0 10px 24px rgba(0,0,0,.45)}
+  .dt-card{background:#0b2224;border:1px solid rgba(226,176,74,.3);border-radius:16px;padding:10px}
+</style>
 </head>
 <body class="antialiased selection:bg-vintageGold-400 selection:text-peacock-950 relative overflow-x-hidden text-base">
 
@@ -713,6 +720,38 @@
             </div>
           </div>
 
+          <!-- 所有人都看得到：大家的偵探推理 -->
+          <div id="detective-public-banner" class="hidden festive-card rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="text-center sm:text-left">
+              <h4 class="text-base sm:text-lg font-black text-cream-100">🔍 大家的偵探推理</h4>
+              <p id="detective-public-sub" class="text-xs sm:text-sm text-cream-200/80">看看每個人猜的「誰是誰的小天使」，派對最後揭曉誰是線索大師！</p>
+            </div>
+            <button type="button" onclick="app.openDetectiveView()" class="btn-secondary w-full sm:w-auto whitespace-nowrap px-6 py-3.5 rounded-xl text-sm sm:text-base">🔍 看大家的推理</button>
+          </div>
+
+          <!-- 偵探登記：主持人在開始正式舞台前，登記大家對配對的猜測 -->
+          <div id="detective-panel" class="host-only-control hidden festive-card rounded-2xl p-5 space-y-4">
+            <div>
+              <h4 class="text-base sm:text-lg font-black text-cream-100">🕵️ 偵探登記</h4>
+              <p class="text-xs sm:text-sm text-cream-200/80">選擇是誰在猜，再把名牌拖進框框（也可以先點名牌、再點框框）。箭頭＝左邊的人送禮給右邊的人，不用每行都填。點已填的框框可以清掉。</p>
+            </div>
+            <div class="flex items-center gap-2 text-sm">
+              <span class="text-cream-200/90">誰在猜？</span>
+              <select id="dt-guesser" onchange="app.dtPickGuesser(this.value)" class="flex-1 bg-peacock-950 border border-vintageGold-400/60 rounded-xl px-3 py-2 text-cream-100"></select>
+            </div>
+            <div id="dt-pal" class="flex flex-wrap gap-2"></div>
+            <div id="dt-rows" class="space-y-2"></div>
+            <div id="dt-err" class="text-xs font-bold text-orange-300 hidden"></div>
+            <div class="flex gap-2">
+              <button type="button" onclick="app.dtSave()" class="btn-primary flex-1 py-3 rounded-xl text-sm">儲存猜測</button>
+              <button type="button" onclick="app.dtClear()" class="btn-ghost px-4 py-3 rounded-xl text-sm">清空</button>
+            </div>
+            <div class="pt-2 border-t border-vintageGold-400/20">
+              <div class="text-sm font-black text-vintageGold-300 mb-2">🔍 大家的猜測</div>
+              <div id="dt-view" class="space-y-3"></div>
+            </div>
+          </div>
+
           <!-- 進入階段三：派對現場一對一揭曉舞台入口（僅設定者／主持人解鎖後才看得到） -->
           <div id="stage-enter-banner" class="host-only-control hidden festive-card rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div class="text-center sm:text-left">
@@ -912,6 +951,18 @@
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- 彈窗：大家的偵探推理（所有人可看） -->
+  <div id="modal-detective-view" class="fixed inset-0 z-50 hidden items-start sm:items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-sm overflow-y-auto">
+    <div class="festive-card rounded-3xl w-full max-w-3xl p-5 sm:p-6 space-y-4 my-4">
+      <div class="flex items-center justify-between gap-3">
+        <h3 class="text-xl font-black text-vintageGold-300">🔍 大家的偵探推理</h3>
+        <button type="button" onclick="app.closeModal('modal-detective-view')" class="btn-ghost w-10 h-10 rounded-xl flex items-center justify-center text-base">✕</button>
+      </div>
+      <p class="text-xs sm:text-sm text-cream-200/80">箭頭＝左邊的人送禮給右邊的人（猜測）。猜對幾組要到派對最後才揭曉！</p>
+      <div id="dtv-body" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
     </div>
   </div>
 
@@ -1697,6 +1748,12 @@
       } else if (ev.status === 'drawn') {
         statusPill.textContent = '🕵️ 階段二：小天使四選一心理戰';
         stageDrawn.classList.remove('hidden');
+        if (state.isHostUnlocked) renderDetective(membersList);
+        const dtG = ev.detectiveGuesses || {}, dtN = Object.keys(dtG).filter(k => (dtG[k] || []).length).length;
+        document.getElementById('detective-public-banner').classList.toggle('hidden', dtN === 0);
+        document.getElementById('detective-public-sub').textContent = `已經有 ${dtN} 位偵探登記推理，看看大家猜的「誰是誰的小天使」，派對最後揭曉誰是線索大師！`;
+        const dtModal = document.getElementById('modal-detective-view');
+        if (dtModal && !dtModal.classList.contains('hidden')) document.getElementById('dtv-body').innerHTML = dtViewHtml(membersList);
 
         const drawnGrid = document.getElementById('drawn-members-grid');
         drawnGrid.innerHTML = '';
@@ -2370,6 +2427,131 @@
     }
 
     // ===== v6：頒獎台 =====
+    // ===== 偵探登記：主持人登記大家對配對的猜測，畫成人名圓圈＋箭頭；最後頒「線索大師」 =====
+    function dtComponents(pairs) {
+      const nx = {}, pv = {}, nodes = new Set();
+      pairs.forEach(p => { nx[p.f] = p.t; pv[p.t] = p.f; nodes.add(p.f); nodes.add(p.t); });
+      const seen = new Set(), comps = [];
+      nodes.forEach(n => {
+        if (seen.has(n)) return;
+        let start = n, guard = 0;
+        while (pv[start] !== undefined && pv[start] !== n && guard++ < 20) start = pv[start];
+        const chain = [start]; seen.add(start);
+        let cur = start, closed = false;
+        while (nx[cur] !== undefined) { const t = nx[cur]; if (t === start) { closed = true; break; } if (seen.has(t)) break; chain.push(t); seen.add(t); cur = t; }
+        comps.push({ chain, closed });
+      });
+      return comps.sort((a, b) => b.chain.length - a.chain.length);
+    }
+    function dtRingSvg(comp) {
+      const n = comp.chain.length, R = n <= 2 ? 0 : Math.max(46, 20 + n * 9), W = n <= 2 ? 190 : R * 2 + 64, H = n <= 2 ? 80 : R * 2 + 64, cx = W / 2, cy = H / 2;
+      const pts = n <= 2 ? [[42, cy], [W - 42, cy]] : comp.chain.map((_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; });
+      let s = comp.closed && n > 2 ? `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#e2b04a" stroke-opacity=".12" stroke-width="10"/>` : '';
+      const segs = comp.closed ? n : n - 1;
+      for (let i = 0; i < segs; i++) {
+        const a = pts[i], b = pts[(i + 1) % n], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, r = 23;
+        s += `<line x1="${(a[0] + ux * r).toFixed(1)}" y1="${(a[1] + uy * r).toFixed(1)}" x2="${(b[0] - ux * (r + 5)).toFixed(1)}" y2="${(b[1] - uy * (r + 5)).toFixed(1)}" stroke="#e2b04a" stroke-width="2" marker-end="url(#dt-ar)"/>`;
+      }
+      comp.chain.forEach((id, i) => {
+        const m = state.membersMap[id] || {}, p = pts[i], nm = String(m.name || '?');
+        s += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="22" fill="#0f2a2c" stroke="#e2b04a" stroke-width="1.5"/>
+          <text x="${p[0].toFixed(1)}" y="${(p[1] - 3).toFixed(1)}" text-anchor="middle" font-size="12">${escapeHtml(avatarOf(m))}</text>
+          <text x="${p[0].toFixed(1)}" y="${(p[1] + 12).toFixed(1)}" text-anchor="middle" font-size="${nm.length > 4 ? 8 : 10}" fill="#fdf6ee" font-weight="700">${escapeHtml(nm.length > 6 ? nm.slice(0, 6) : nm)}</text>`;
+      });
+      return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="max-width:100%;height:auto;font-family:'Noto Serif TC',serif"><defs><marker id="dt-ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#e2b04a"/></marker></defs>${s}</svg>`;
+    }
+    function renderDetective(list) {
+      const panel = document.getElementById('detective-panel');
+      if (!panel) return;
+      const G = (state.eventData && state.eventData.detectiveGuesses) || {};
+      if (!state.dt) state.dt = { gid: '', sel: '', rows: Array.from({ length: 8 }, () => ({ f: '', t: '' })) };
+      const dt = state.dt, byId = state.membersMap;
+      const sel = document.getElementById('dt-guesser');
+      sel.innerHTML = `<option value="">請選擇</option>` + list.map(m => `<option value="${escapeHtml(m.id)}" ${m.id === dt.gid ? 'selected' : ''}>${escapeHtml(avatarOf(m) + ' ' + m.name)}${(G[m.id] || []).length ? `（已登記 ${(G[m.id] || []).length} 組）` : ''}</option>`).join('');
+      document.getElementById('dt-pal').innerHTML = list.map(m => `<span class="dt-chip ${dt.sel === m.id ? 'sel' : ''}" data-mid="${escapeHtml(m.id)}">${escapeHtml(avatarOf(m))} ${escapeHtml(m.name)}</span>`).join('');
+      const slot = (i, side) => { const id = dt.rows[i][side], m = byId[id]; return `<div class="dt-slot ${m ? 'f' : ''}" data-slot="${i}" data-side="${side}">${m ? escapeHtml(avatarOf(m) + ' ' + m.name) : '拖入名牌'}</div>`; };
+      document.getElementById('dt-rows').innerHTML = dt.rows.map((r, i) => `<div class="flex items-center gap-2"><span class="w-4 text-xs text-cream-200/50">${i + 1}</span>${slot(i, 'f')}<span class="text-lg">➡️</span>${slot(i, 't')}</div>`).join('');
+      document.getElementById('dt-view').innerHTML = dtViewHtml(list) || '<div class="text-xs text-cream-200/60">還沒有人的猜測，選好猜的人、填完按「儲存猜測」就會出現在這裡。</div>';
+    }
+    function dtViewHtml(list) {
+      const G = (state.eventData && state.eventData.detectiveGuesses) || {}, byId = state.membersMap;
+      return list.map(m => m.id).filter(id => (G[id] || []).length).map(id => {
+        const m = byId[id] || {}, comps = dtComponents(G[id]);
+        return `<div class="dt-card"><div class="flex justify-between items-baseline gap-2"><b class="text-vintageGold-300">${escapeHtml(avatarOf(m) + ' ' + m.name)} 的推理</b><span class="text-xs text-cream-200/70">${G[id].length} 組・${comps.length} 個圓</span></div>
+          <div class="flex flex-wrap items-center justify-center gap-2 mt-1">${comps.map(dtRingSvg).join('')}</div></div>`;
+      }).join('');
+    }
+    // 名牌拖曳（手機觸控與滑鼠都可用）；沒拖動就當作「點選」
+    (function initDetectiveDrag() {
+      let drag = null;
+      const slotAt = (x, y) => { const el = document.elementFromPoint(x, y); return el && el.closest('.dt-slot'); };
+      document.addEventListener('pointerdown', e => {
+        const chip = e.target.closest('.dt-chip'); if (!chip) return;
+        drag = { id: chip.dataset.mid, x: e.clientX, y: e.clientY, moved: false, chip, ghost: null, hov: null };
+      });
+      document.addEventListener('pointermove', e => {
+        if (!drag) return;
+        if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 6) {
+          drag.moved = true; drag.ghost = drag.chip.cloneNode(true); drag.ghost.classList.add('dt-ghost'); document.body.appendChild(drag.ghost);
+        }
+        if (drag.moved) {
+          e.preventDefault();
+          drag.ghost.style.left = e.clientX + 'px'; drag.ghost.style.top = e.clientY + 'px';
+          const s = slotAt(e.clientX, e.clientY);
+          if (drag.hov && drag.hov !== s) drag.hov.classList.remove('hov');
+          if (s) s.classList.add('hov'); drag.hov = s;
+        }
+      }, { passive: false });
+      const end = e => {
+        if (!drag) return;
+        const d = drag; drag = null;
+        if (d.ghost) d.ghost.remove();
+        if (d.hov) d.hov.classList.remove('hov');
+        if (!state.dt) return;
+        if (d.moved) {
+          const s = e.type === 'pointerup' ? slotAt(e.clientX, e.clientY) : null;
+          if (s) { state.dt.rows[+s.dataset.slot][s.dataset.side] = d.id; state.dt.sel = ''; renderEventUI(); }
+        } else { state.dt.sel = state.dt.sel === d.id ? '' : d.id; renderEventUI(); }
+      };
+      document.addEventListener('pointerup', end);
+      document.addEventListener('pointercancel', end);
+      document.addEventListener('click', e => {
+        const s = e.target.closest('.dt-slot'); if (!s || !state.dt) return;
+        const r = state.dt.rows[+s.dataset.slot], side = s.dataset.side;
+        if (state.dt.sel) { r[side] = state.dt.sel; state.dt.sel = ''; } else if (r[side]) r[side] = '';
+        renderEventUI();
+      });
+    })();
+    function detectiveScores(list) {
+      const G = (state.eventData && state.eventData.detectiveGuesses) || {}, byId = Object.fromEntries(list.map(m => [m.id, m]));
+      const res = Object.keys(G).filter(id => byId[id] && (G[id] || []).length).map(id => {
+        const pairs = G[id];
+        const n = pairs.filter(p => byId[p.f] && byId[p.f].targetMemberId === p.t).length;
+        return { m: byId[id], n, total: pairs.length };
+      }).sort((a, b) => b.n - a.n || a.total - b.total || (a.m.order || 0) - (b.m.order || 0));
+      res.forEach(x => { x.rank = 1 + res.filter(y => y.n > x.n).length; });
+      return res;
+    }
+    function renderDetectiveAwards(list) {
+      const all = detectiveScores(list), shown = all.filter(x => x.rank <= 3 && x.n > 0);
+      const delayOf = r => ({ 3: 0.4, 2: 1.1, 1: 1.8 })[r];
+      const order = []; shown.forEach((x, i) => { if (i % 2 === 0) order.push(x); else order.unshift(x); });
+      const w = shown.length <= 3 ? 340 : Math.max(230, Math.floor(1640 / shown.length) - 40);
+      const pod = x => { const d = delayOf(x.rank);
+        return `<div class="pj-pod r${x.rank}" style="width:${w}px">
+            <div class="info" style="animation-delay:${(d + .6).toFixed(2)}s">
+              <div class="av">${x.rank === 1 ? '<span class="crown">👑</span>' : ''}${avatarOf(x.m)}</div>
+              <div class="nm" style="max-width:${w}px">${escapeHtml(x.m.name)}</div>
+              <div class="ct">猜中 <b>${x.n}</b> 組配對</div>
+              <div class="who" style="max-width:${w}px">共推理 ${x.total} 組</div>
+            </div>
+            <div class="blk" style="animation-delay:${d}s"><span>${x.rank}</span></div>
+          </div>`; };
+      document.getElementById('pj-awards').innerHTML = `
+        <div class="pj-aw-head"><div class="pj-aw-title">🕵️ 線索大師</div><div class="pj-aw-sub">派對前推理「誰是誰的小天使」，猜中最多組配對的人</div></div>
+        ${shown.length ? `<div class="pj-podium" style="gap:${shown.length <= 3 ? 56 : 32}px">${order.map(pod).join('')}</div>`
+          : `<div class="pj-aw-empty">${all.length ? '這次沒有人猜中任何一組配對，小天使們藏得太好了！' : '這次沒有登記偵探猜測'}</div>`}`;
+    }
     function computeAwards(list) {
       const correct = [], mis = {};
       list.forEach(angel => {
@@ -2608,6 +2790,9 @@
       } else if (st.step === 'finale') {
         pjShow(null);
         if (isNewStep) runFinale();
+      } else if (st.step === 'awards_detective') {
+        pjShow('pj-awards');
+        if (isNewStep) { renderDetectiveAwards(list); setTimeout(triggerConfettiBurst, 2500); setTimeout(() => sfx.victory(), 2300); }
       } else if (st.step === 'awards_mis' || st.step === 'awards') {
         pjShow('pj-awards');
         if (isNewStep) { renderAwards(list); setTimeout(triggerConfettiBurst, 2500); setTimeout(() => sfx.victory(), 2300); }
@@ -2728,12 +2913,16 @@
         main = '<div class="text-lg font-bold text-cream-100">投影正在公布有幾位小天使猜中，看完就可以開始抽小主人</div>';
         actions = btn('抽出小主人', 'app.drawNextMaster()');
       } else if (st.step === 'awards_correct') {
-        label = '頒獎典禮（1 / 2）';
+        label = '頒獎典禮（1 / 3）';
         main = '<div class="text-lg font-bold text-cream-100">小精靈正在搬出送對禮小天使的禮物</div>';
         actions = btn('🎭 下一個獎：誤導王', 'app.showAwardsMis()');
       } else if (st.step === 'awards_mis' || st.step === 'awards') {
-        label = '頒獎典禮（2 / 2）';
+        label = '頒獎典禮（2 / 3）';
         main = '<div class="text-lg font-bold text-cream-100">投影正在顯示誤導王排名</div>';
+        actions = btn('🕵️ 下一個獎：線索大師', 'app.showAwardsDetective()') + btn('回到配對總覽', 'app.showOverview()', false);
+      } else if (st.step === 'awards_detective') {
+        label = '頒獎典禮（3 / 3）';
+        main = '<div class="text-lg font-bold text-cream-100">投影正在顯示線索大師排名（猜中最多組配對的人）</div>';
         actions = btn('🎄 圓滿落幕', 'app.showFinale()') + btn('回到配對總覽', 'app.showOverview()', false);
       } else if (st.step === 'finale') {
         label = '圓滿落幕';
@@ -2764,7 +2953,7 @@
       else if (st.step === 'master_picked' && master) text = `小主人：${master.name}`;
       else if (['angel_revealed', 'choosing', 'verdict_shown', 'verdict_detail'].includes(st.step) && angel && master) text = `${angel.name} 送給 ${master.name}`;
       else if (st.step === 'done') text = '全部揭曉完畢，聖誕快樂！';
-      else if (['awards', 'awards_correct', 'awards_mis'].includes(st.step)) text = '頒獎典禮進行中，請看大螢幕！';
+      else if (['awards', 'awards_correct', 'awards_mis', 'awards_detective'].includes(st.step)) text = '頒獎典禮進行中，請看大螢幕！';
       else if (st.step === 'finale') text = 'Merry Christmas！聖誕大亂鬥圓滿落幕';
       else if (st.step === 'intro_stats') text = '開場：公布有幾位小天使猜中，請看大螢幕！';
       document.getElementById('fallback-text').textContent = text;
@@ -3375,6 +3564,52 @@
 
       showAwardsMis() {
         this.setStage({ step: 'awards_mis' });
+      },
+
+      openDetectiveView() {
+        const list = Object.values(state.membersMap).sort((a, b) => a.order - b.order);
+        document.getElementById('dtv-body').innerHTML = dtViewHtml(list) || '<div class="text-sm text-cream-200/70">還沒有人登記推理。</div>';
+        const modal = document.getElementById('modal-detective-view');
+        modal.classList.remove('hidden'); modal.classList.add('flex');
+      },
+
+      showAwardsDetective() {
+        this.setStage({ step: 'awards_detective' });
+      },
+
+      dtPickGuesser(id) {
+        const g = ((state.eventData && state.eventData.detectiveGuesses) || {})[id] || [];
+        state.dt = { gid: id, sel: '', rows: Array.from({ length: 8 }, (_, i) => g[i] ? { f: g[i].f, t: g[i].t } : { f: '', t: '' }) };
+        renderEventUI();
+      },
+
+      dtClear() {
+        if (!state.dt) return;
+        state.dt.rows = Array.from({ length: 8 }, () => ({ f: '', t: '' })); state.dt.sel = '';
+        renderEventUI();
+      },
+
+      async dtSave() {
+        const dt = state.dt, err = document.getElementById('dt-err');
+        const fail = msg => { err.textContent = msg; err.classList.remove('hidden'); };
+        if (!state.isHostUnlocked) return;
+        if (!dt || !dt.gid) return fail('請先選擇是誰在猜');
+        const pairs = [], seenF = {}, seenT = {};
+        for (let i = 0; i < dt.rows.length; i++) {
+          const r = dt.rows[i];
+          if (!r.f && !r.t) continue;
+          if (!r.f || !r.t) return fail(`第 ${i + 1} 行只填了一邊，請補齊或清掉`);
+          if (r.f === r.t) return fail(`第 ${i + 1} 行左右是同一個人`);
+          const nf = (state.membersMap[r.f] || {}).name, nt = (state.membersMap[r.t] || {}).name;
+          if (seenF[r.f]) return fail(`${nf} 在左邊出現了兩次（每個人只會送一份禮）`);
+          if (seenT[r.t]) return fail(`${nt} 在右邊出現了兩次（每個人只會收一份禮）`);
+          seenF[r.f] = seenT[r.t] = 1; pairs.push({ f: r.f, t: r.t });
+        }
+        err.classList.add('hidden');
+        try {
+          await updateDoc(getEventDocRef(), { [`detectiveGuesses.${dt.gid}`]: pairs });
+          showToast(`已儲存 ${(state.membersMap[dt.gid] || {}).name || ''} 的 ${pairs.length} 組猜測`, 'success');
+        } catch (e) { console.error(e); fail('儲存失敗，請再按一次'); }
       },
 
       showIntroStats() {
