@@ -509,6 +509,23 @@
   .dt-ghost{position:fixed;z-index:100;pointer-events:none;transform:translate(-50%,-50%) scale(1.08);box-shadow:0 10px 24px rgba(0,0,0,.45)}
   #pj-guesses-scroll::-webkit-scrollbar{display:none}
   .dt-card{background:#0b2224;border:1px solid rgba(226,176,74,.3);border-radius:16px;padding:10px}
+
+    /* ===== 總排行 ===== */
+    .pj-tot { flex: 1; width: 1180px; display: flex; flex-direction: column; justify-content: center; gap: 10px; margin-top: 18px; }
+    .pj-tot-row { display: grid; grid-template-columns: 92px 76px 1fr auto 150px; align-items: center; gap: 18px; height: 70px; padding: 0 26px; border-radius: 20px; background: rgba(253,246,238,.06); border: 2px solid rgba(240,206,125,.18); opacity: 0; animation: pjTotIn .6s cubic-bezier(0.22,1,0.36,1) both; }
+    .pj-tot-row .rk { font-size: 40px; font-weight: 900; color: #ebdcc8; text-align: center; }
+    .pj-tot-row .av { font-size: 48px; line-height: 1; text-align: center; }
+    .pj-tot-row .nm { font-size: 42px; font-weight: 900; color: #fdf6ee; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pj-tot-row .bd { display: flex; gap: 10px; justify-content: flex-end; }
+    .pj-tot-row .chip { font-size: 21px; font-weight: 700; padding: 5px 14px; border-radius: 999px; background: rgba(240,206,125,.12); border: 1.5px solid rgba(240,206,125,.35); color: #fdf6ee; white-space: nowrap; }
+    .pj-tot-row .chip.off { opacity: .35; }
+    .pj-tot-row .pt { font-size: 50px; font-weight: 900; color: #f0ce7d; text-align: right; }
+    .pj-tot-row .pt small { font-size: 24px; margin-left: 4px; color: #ebdcc8; }
+    .pj-tot-row.top { background: linear-gradient(90deg, rgba(255,227,154,.28), rgba(226,176,74,.12)); border-color: #e2b04a; box-shadow: 0 0 36px rgba(240,206,125,.35); }
+    .pj-tot-row.top .rk, .pj-tot-row.top .nm { color: #ffe39a; }
+    .pj-tot-rule { text-align: center; font-size: 24px; color: rgba(235,220,200,.8); margin-top: 10px; }
+    @keyframes pjTotIn { from { opacity: 0; transform: translateY(26px) scale(.97); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .pj-tot-row { animation: none !important; opacity: 1; } }
 </style>
 </head>
 <body class="antialiased selection:bg-vintageGold-400 selection:text-peacock-950 relative overflow-x-hidden text-base">
@@ -2681,6 +2698,38 @@
 
     // ===== 圓滿落幕：無人機排出 Merry Christmas!，聖誕小物點綴，聖誕老公公再飛過一次 =====
     const FIN_SPOTS = [[150, 250, 0], [1770, 240, 1], [110, 700, 2], [1810, 690, 3], [430, 880, 4], [1490, 880, 5], [560, 210, 1], [1360, 200, 0]];
+
+    // ===== 頒獎典禮（4）總排行：送對禮 +4、誤導 +2/次、線索 +1/組 =====
+    const TOTAL_PTS = { correct: 4, mis: 2, clue: 1 };
+    function computeTotal(list) {
+      const { correct, mis } = computeAwards(list), det = detectiveScores(list);
+      const rows = list.map(m => {
+        const c = correct.some(x => x.angel.id === m.id) ? 1 : 0;
+        const mi = (mis.find(x => x.m.id === m.id) || {}).n || 0;
+        const cl = (det.find(x => x.m.id === m.id) || {}).n || 0;
+        return { m, c, mi, cl, pts: c * TOTAL_PTS.correct + mi * TOTAL_PTS.mis + cl * TOTAL_PTS.clue };
+      }).sort((a, b) => b.pts - a.pts || (a.m.order || 0) - (b.m.order || 0));
+      rows.forEach(x => { x.rank = 1 + rows.filter(y => y.pts > x.pts).length; });
+      return rows;
+    }
+    function renderAwardsTotal(list) {
+      const rows = computeTotal(list), n = rows.length, step = 0.42;
+      const delayOf = i => (n - 1 - i) * step + (rows[i].rank === 1 ? 0.8 : 0);   // 從最後一名往上揭曉，第一名最後壓軸
+      const chip = (on, t) => `<span class="chip${on ? '' : ' off'}">${t}</span>`;
+      const html = rows.map((x, i) => `
+        <div class="pj-tot-row${x.rank === 1 && x.pts > 0 ? ' top' : ''}" style="animation-delay:${delayOf(i).toFixed(2)}s">
+          <div class="rk">${x.rank === 1 && x.pts > 0 ? '👑' : x.rank}</div>
+          <div class="av">${avatarOf(x.m)}</div>
+          <div class="nm">${escapeHtml(x.m.name)}</div>
+          <div class="bd">${chip(x.c, `🎯 送對禮 +${x.c * TOTAL_PTS.correct}`)}${chip(x.mi, `🎭 誤導 ×${x.mi} +${x.mi * TOTAL_PTS.mis}`)}${chip(x.cl, `🕵️ 線索 ×${x.cl} +${x.cl * TOTAL_PTS.clue}`)}</div>
+          <div class="pt">${x.pts}<small>分</small></div>
+        </div>`).join('');
+      document.getElementById('pj-awards').innerHTML = `
+        <div class="pj-aw-head"><div class="pj-aw-title">🏆 總排行</div></div>
+        <div class="pj-tot">${html}</div>
+        <div class="pj-tot-rule">送對禮 +4　·　每誤導一次 +2　·　偵探每猜中一組 +1</div>`;
+      return (n - 1) * step + 0.8;
+    }
     function hideFinale() { const b = document.getElementById('pj-finale'); if (b && b.classList.contains('on')) { b.classList.remove('on'); b.innerHTML = ''; } }
     function runFinale() {
       const box = document.getElementById('pj-finale');
@@ -2811,6 +2860,9 @@
           const sec = sc.children[st.gi || 0];
           if (sec) sc.scrollTo({ top: (st.gi || 0) * h, behavior: REDUCE ? 'auto' : 'smooth' });
         }, 60);
+      } else if (st.step === 'awards_total') {
+        pjShow('pj-awards');
+        if (isNewStep) { const t = renderAwardsTotal(list); setTimeout(triggerConfettiBurst, (t + .5) * 1000); setTimeout(() => sfx.victory(), (t + .3) * 1000); }
       } else if (st.step === 'awards_detective') {
         pjShow('pj-awards');
         if (isNewStep) { renderDetectiveAwards(list); setTimeout(triggerConfettiBurst, 2500); setTimeout(() => sfx.victory(), 2300); }
@@ -2940,16 +2992,20 @@
         main = '<div class="text-lg font-bold text-cream-100">投影正在公布有幾位小天使猜中</div>';
         actions = btn('下一步：準備抽小主人', 'app.readyToDraw()');
       } else if (st.step === 'awards_correct') {
-        label = '頒獎典禮（1 / 3）';
+        label = '頒獎典禮（1 / 4）';
         main = '<div class="text-lg font-bold text-cream-100">小精靈正在搬出送對禮小天使的禮物</div>';
         actions = btn('🎭 下一個獎：誤導王', 'app.showAwardsMis()');
       } else if (st.step === 'awards_mis' || st.step === 'awards') {
-        label = '頒獎典禮（2 / 3）';
+        label = '頒獎典禮（2 / 4）';
         main = '<div class="text-lg font-bold text-cream-100">投影正在顯示誤導王排名</div>';
         actions = btn('🕵️ 下一個獎：線索大師', 'app.showAwardsDetective()') + btn('回到配對總覽', 'app.showOverview()', false);
       } else if (st.step === 'awards_detective') {
-        label = '頒獎典禮（3 / 3）';
+        label = '頒獎典禮（3 / 4）';
         main = '<div class="text-lg font-bold text-cream-100">投影正在顯示線索大師排名（猜中最多組配對的人）</div>';
+        actions = btn('🏆 最後：總排行', 'app.showAwardsTotal()') + btn('回到配對總覽', 'app.showOverview()', false);
+      } else if (st.step === 'awards_total') {
+        label = '頒獎典禮（4 / 4）';
+        main = '<div class="text-lg font-bold text-cream-100">投影正在顯示總排行（送對禮 +4、誤導 +2、線索 +1）</div>';
         actions = btn('🎄 圓滿落幕', 'app.showFinale()') + btn('回到配對總覽', 'app.showOverview()', false);
       } else if (st.step === 'finale') {
         label = '圓滿落幕';
@@ -2980,7 +3036,7 @@
       else if (st.step === 'master_picked' && master) text = `小主人：${master.name}`;
       else if (['angel_revealed', 'choosing', 'verdict_shown', 'verdict_detail'].includes(st.step) && angel && master) text = `${angel.name} 送給 ${master.name}`;
       else if (st.step === 'done') text = '全部揭曉完畢，聖誕快樂！';
-      else if (['awards', 'awards_correct', 'awards_mis', 'awards_detective'].includes(st.step)) text = '頒獎典禮進行中，請看大螢幕！';
+      else if (['awards', 'awards_correct', 'awards_mis', 'awards_detective', 'awards_total'].includes(st.step)) text = '頒獎典禮進行中，請看大螢幕！';
       else if (st.step === 'finale') text = 'Merry Christmas！聖誕大亂鬥圓滿落幕';
       else if (st.step === 'intro_stats') text = '開場：公布有幾位小天使猜中，請看大螢幕！';
       else if (st.step === 'guesses') text = '開場：揭曉每個人的猜測，請看大螢幕！';
@@ -3608,6 +3664,10 @@
 
       showAwardsDetective() {
         this.setStage({ step: 'awards_detective' });
+      },
+
+      showAwardsTotal() {
+        this.setStage({ step: 'awards_total' });
       },
 
       dtPickGuesser(id) {
